@@ -25,9 +25,10 @@ def leer_opcion():
         pass
     print("Opcion invalida, eliga las opciones que le muestra")
 
-def validar_sn():
+def validar_sn(validar):
     if validar == "s" or validar == "n":
-        return validar_sn
+        return True
+    return False
     
 def validar_texto(titulo):
     titulo.strip() != ""
@@ -49,9 +50,8 @@ def buscar_codigo(diccionario, codigo):
         return True
     return False
 
-
-
-
+def agregar_album():
+    print("dawda")
 
 
 while True:
@@ -67,16 +67,17 @@ while True:
         genero=input("Ingrese género a consultar: ")
         total=copias_genero(albumes, catalogo, genero)
     elif opcion == 2:
-        minimo=int(input("Ingrese precio minimo: "))
         try:
-            if minimo > 0:
-                print("dada")
+            minimo=int(input("Ingrese precio minimo: "))
+            if minimo <= 0:
+                print("Debe ser mayor que cero")
         except ValueError:
             print("Debe ingresar valores enteros")
+        
         maximo=int(input("Ingrese precio máximo: "))
         try:
-            if maximo <= 0:
-                print("dadawd")
+            if maximo <=0:
+                print("Debe ser mayor que cero")
         except ValueError:
             print("Debe ingresar valores enteros")
     elif opcion == 3:
@@ -85,7 +86,21 @@ while True:
     elif opcion == 4:
         print("-Ingrese los siguientes datos-")
         codigo=input("Ingrese codigo del álbum: ")
-        titulo=input("Ingrese titulo del álbum: ")
+        try:
+            titulo=input("Ingrese titulo del álbum: ")
+            while not validar_texto(titulo):
+                print("dawa")
+        except ValueError:
+            print("Error")
         artista=input("Ingrese al artista del álbum: ")
         genero=input("Ingrese el genero del álbum: ")
-        año_de_lanzamiento=int(input("Ingrese el año de lanzamiento del álbum"))
+        año_de_lanzamiento=int(input("Ingrese el año de lanzamiento del álbum: "))
+        sello_discografico=input("Ingrese sello discografico: ")
+        es_nacional=input("¿Es nacional? (s/n): ")
+        precio=int(input("Ingrese precio: "))
+        copias=int(input("Ingrese copias: "))
+    elif opcion == 5:
+        print("dawa")
+    else:
+        print("Programa finalizado")
+        break
